@@ -1,18 +1,15 @@
-import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
-import { PageHeader } from '../components/PageHeader';
 import type { SiteTranslation } from '../i18n/translations';
 import {
   EXTRA_GALLERY_ITEMS,
   GALLERY_ITEMS,
   type Lang,
-  type PageId,
 } from '../types/site';
 
 interface SpacesRatesPageProps {
   t: SiteTranslation;
   lang: Lang;
-  onNavigate: (page: PageId) => void;
 }
 
 interface LightboxPhoto {
@@ -20,10 +17,9 @@ interface LightboxPhoto {
   caption: string;
 }
 
-export function SpacesRatesPage({ t, lang, onNavigate }: SpacesRatesPageProps) {
+export function SpacesRatesPage({ t, lang }: SpacesRatesPageProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
-  const ArrowIcon = lang === 'ar' ? ArrowLeft : ArrowRight;
 
   const allPhotos: LightboxPhoto[] = [
     ...GALLERY_ITEMS.map((item) => ({
@@ -85,13 +81,11 @@ export function SpacesRatesPage({ t, lang, onNavigate }: SpacesRatesPageProps) {
   };
 
   return (
-    <div>
-      <PageHeader
-        badge={t.spacesPageBadge}
-        title={t.spacesPageTitle}
-        subtitle={t.spacesPageSub}
-      />
-
+    <div
+      id="spaces"
+      className="scroll-mt-16 border-t"
+      style={{ borderColor: 'var(--line)' }}
+    >
       {/* Photo Gallery Section */}
       <section className="mx-auto max-w-[1100px] px-4 pt-10 pb-8 sm:px-5 sm:pt-14 sm:pb-10">
         <h2 className="section-title">{t.h4}</h2>
@@ -351,17 +345,6 @@ export function SpacesRatesPage({ t, lang, onNavigate }: SpacesRatesPageProps) {
               ))}
             </div>
           </div>
-        </div>
-
-        <div className="mt-8 text-center sm:mt-10">
-          <button
-            type="button"
-            onClick={() => onNavigate('reserve')}
-            className="btn-gold min-h-[46px] px-8 py-3 text-base sm:px-9"
-          >
-            <span>{t.spacesCta}</span>
-            <ArrowIcon className="h-4 w-4" />
-          </button>
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 import { Check, CheckCircle2, Copy, ExternalLink } from 'lucide-react';
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { MOROCCAN_CITIES } from '../../shared/moroccanCities';
 import {
   getTodayIsoDate,
@@ -8,10 +8,40 @@ import {
   type ReservationField,
   type ReservationInput,
 } from '../../shared/reservationValidation';
-import { PageHeader } from '../components/PageHeader';
+import { buildWhatsAppUrl } from '../../shared/whatsappMessage';
 import { WhatsAppBadge } from '../components/WhatsAppBadge';
 import type { SiteTranslation } from '../i18n/translations';
 import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../types/site';
+
+function createReservationRef(): string {
+  const bytes = new Uint8Array(3);
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < 3; i += 1) {
+      bytes[i] = Math.floor(Math.random() * 256);
+    }
+  }
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase();
+  return `AEK-${hex}`;
+}
+
+const FIELD_DOM_IDS: Record<ReservationField, string> = {
+  name: 'res-name',
+  tel: 'res-tel',
+  city: 'res-city',
+  transport: 'res-transport',
+  date: 'res-date',
+  visitType: 'res-type',
+  adults: 'res-a',
+  kids: 'res-k',
+  babies: 'res-b',
+  special: 'res-s',
+  guests: 'res-a',
+  note: 'res-note',
+};
 
 interface ReservePageProps {
   t: SiteTranslation;
@@ -55,6 +85,7 @@ export function ReservePage({ t }: ReservePageProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successData, setSuccessData] = useState<ServerSuccessState | null>(null);
   const [copied, setCopied] = useState(false);
+  const waAnchorRef = useRef<HTMLAnchorElement | null>(null);
 
   const todayStr = getTodayIsoDate();
 
@@ -134,21 +165,51 @@ export function ReservePage({ t }: ReservePageProps) {
     setSuccessData(null);
 
     const check = validateReservationPayload(currentInput, t.code);
-    if (!check.valid) {
+    if (!check.valid || !check.sanitized) {
       setServerBannerError(t.fixErrors);
+      const firstErrorField = (Object.keys(check.errors) as ReservationField[])[0];
+      if (firstErrorField) {
+        const el = document.getElementById(FIELD_DOM_IDS[firstErrorField]);
+        el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (
+          el instanceof HTMLInputElement ||
+          el instanceof HTMLSelectElement ||
+          el instanceof HTMLTextAreaElement
+        ) {
+          el.focus({ preventScroll: true });
+        }
+      }
       return;
     }
+
+    const clientRef = createReservationRef();
+    const immediateWa = buildWhatsAppUrl(check.sanitized, clientRef, t.code);
+
+    // Launch WhatsApp synchronously inside the user click gesture so mobile browsers never block it
+    if (waAnchorRef.current) {
+      waAnchorRef.current.href = immediateWa.whatsappUrl;
+      waAnchorRef.current.click();
+    }
+
+    setSuccessData({
+      reservationId: clientRef,
+      whatsappMessage: immediateWa.whatsappMessage,
+      whatsappUrl: immediateWa.whatsappUrl,
+    });
+    setCopied(false);
 
     setIsSubmitting(true);
     try {
       const response = await fetch('/api/reservations', {
         method: 'POST',
+        keepalive: true,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
           ...currentInput,
+          reservationId: clientRef,
           lang: t.code,
         }),
       });
@@ -162,21 +223,23 @@ export function ReservePage({ t }: ReservePageProps) {
         whatsappUrl?: string;
       };
 
-      if (!response.ok || !data.ok || !data.whatsappUrl || !data.whatsappMessage) {
+      if (!response.ok || !data.ok) {
         setServerErrors(data.errors ?? {});
         setServerBannerError(data.message || t.fixErrors);
+        setSuccessData(null);
         return;
       }
 
-      setServerErrors({});
-      setSuccessData({
-        reservationId: data.reservationId || '',
-        whatsappMessage: data.whatsappMessage,
-        whatsappUrl: data.whatsappUrl,
-      });
-      setCopied(false);
+      if (data.whatsappUrl && data.whatsappMessage) {
+        setServerErrors({});
+        setSuccessData({
+          reservationId: data.reservationId || clientRef,
+          whatsappMessage: data.whatsappMessage,
+          whatsappUrl: data.whatsappUrl,
+        });
+      }
     } catch {
-      setServerBannerError(t.serverError);
+      // Keep the prepared WhatsApp message accessible even if background save could not reach the server
     } finally {
       setIsSubmitting(false);
     }
@@ -218,23 +281,18 @@ export function ReservePage({ t }: ReservePageProps) {
       : undefined);
 
   return (
-    <div>
-      <PageHeader badge={t.reservePageBadge} title={t.h3} subtitle={t.sub} />
-
-      {/* Reminder banner */}
-      <div
-        className="px-4 py-3 text-center text-sm font-bold sm:text-base"
-        style={{
-          backgroundColor: 'var(--notice-bg)',
-          color: 'var(--notice-ink)',
-          borderBottom: '2px solid var(--gold)',
-        }}
-      >
-        {t.notice}
-      </div>
+    <div id="reserve" className="scroll-mt-16">
+      <div className="stripe" aria-hidden="true" />
 
       {/* Main Booking Dark Gradient Section matching original .reg */}
-      <section className="subhero-bg px-3.5 py-9 text-white sm:px-6 sm:py-16">
+      <section className="subhero-bg px-3.5 py-10 text-white sm:px-6 sm:py-16">
+        <div className="mx-auto mb-8 max-w-[1100px] text-center sm:mb-10">
+          <h2 className="section-title section-title-light">{t.h3}</h2>
+          <p className="mx-auto -mt-3 max-w-[600px] text-sm text-[#e6eedd] sm:text-base">
+            {t.sub}
+          </p>
+        </div>
+
         <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
           {/* Form Column */}
           <div className="lg:col-span-8">
@@ -342,6 +400,7 @@ export function ReservePage({ t }: ReservePageProps) {
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <span className="text-[15px] font-bold">{t.l_tr}</span>
                 <div
+                  id="res-transport"
                   role="radiogroup"
                   aria-invalid={Boolean(transportError)}
                   className={`grid grid-cols-1 gap-3 rounded-[16px] sm:grid-cols-2 ${
@@ -640,12 +699,22 @@ export function ReservePage({ t }: ReservePageProps) {
 
               <button
                 type="submit"
-                disabled={!validation.valid || isSubmitting}
-                className="btn-gold min-h-[48px] w-full py-3.5 text-base disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-2"
+                disabled={isSubmitting}
+                className="btn-gold min-h-[48px] w-full py-3.5 text-base disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
               >
                 <WhatsAppBadge size="sm" />
                 <span>{isSubmitting ? t.submitting : t.send}</span>
               </button>
+
+              <a
+                ref={waAnchorRef}
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-hidden="true"
+                tabIndex={-1}
+                className="hidden"
+              />
 
               {/* Verified Server Success & WhatsApp Ready Box */}
               {successData && (

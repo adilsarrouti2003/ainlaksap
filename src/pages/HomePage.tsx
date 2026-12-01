@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { BrandWordmark } from '../components/BrandWordmark';
 import type { SiteTranslation } from '../i18n/translations';
 import type { Lang, PageId } from '../types/site';
 
@@ -8,49 +9,85 @@ interface HomePageProps {
   onNavigate: (page: PageId) => void;
 }
 
-const FEATURE_ICONS = ['🫓', '🍲', '🌲', '👨‍👩‍👧'] as const;
+const FEATURE_IMAGES = [
+  '/image/breakfast-beldi.png',
+  '/image/lunch-tajine.png',
+  '/image/nature-forest-walk.png',
+  encodeURI('/image/WhatsApp Image 2026-11-30 at 16.28.13 (1).jpeg'),
+] as const;
 
 export function HomePage({ t, lang, onNavigate }: HomePageProps) {
   const ArrowIcon = lang === 'ar' ? ArrowLeft : ArrowRight;
 
   const features = [
-    { icon: FEATURE_ICONS[0], title: t.c1t, desc: t.c1d },
-    { icon: FEATURE_ICONS[1], title: t.c2t, desc: t.c2d },
-    { icon: FEATURE_ICONS[2], title: t.c3t, desc: t.c3d },
-    { icon: FEATURE_ICONS[3], title: t.c4t, desc: t.c4d },
+    { image: FEATURE_IMAGES[0], title: t.c1t, desc: t.c1d },
+    { image: FEATURE_IMAGES[1], title: t.c2t, desc: t.c2d },
+    { image: FEATURE_IMAGES[2], title: t.c3t, desc: t.c3d },
+    { image: FEATURE_IMAGES[3], title: t.c4t, desc: t.c4d },
   ];
 
   return (
-    <div>
+    <div id="home" className="scroll-mt-16">
       {/* Signature Hero preserving exact visual identity */}
       <header className="hero-bg relative overflow-hidden px-4 pt-10 pb-14 text-center text-white sm:px-5 sm:pt-14 sm:pb-24">
         <div
-          className="mx-auto mb-4 grid h-[116px] w-[116px] place-items-center overflow-hidden rounded-full bg-white shadow-[0_8px_30px_rgba(0,0,0,0.4)] sm:mb-5 sm:h-[150px] sm:w-[150px]"
-          style={{ border: '3px solid var(--gold)' }}
+          className="mx-auto mb-4 grid h-[118px] w-[118px] place-items-center overflow-hidden rounded-full bg-white p-0.5 sm:mb-5 sm:h-[152px] sm:w-[152px]"
+          style={{
+            border: '3px solid var(--gold)',
+            boxShadow:
+              '0 0 0 6px rgba(233, 162, 59, 0.16), 0 12px 34px rgba(0, 0, 0, 0.45)',
+          }}
         >
           <img
             src="/images/logo.jpg"
-            alt="Rihla by Mohamed"
-            className="h-full w-full object-cover"
+            alt="rihlabymohamed"
+            className="h-full w-full rounded-full object-cover"
           />
         </div>
 
         <span
-          className="inline-block rounded-full px-4 py-1 text-[13px] font-bold sm:px-5 sm:text-[15px]"
+          className="inline-block rounded-full px-4 py-1 text-[13px] font-bold shadow-[0_4px_14px_rgba(0,0,0,0.25)] sm:px-5 sm:text-[15px]"
           style={{ backgroundColor: 'var(--gold)', color: '#2b1d00' }}
         >
           {t.loc}
         </span>
 
-        <h1
-          className="font-display mt-3 mb-1 font-bold text-white"
-          style={{
-            fontSize: 'clamp(42px, 11vw, 96px)',
-            textShadow: '0 4px 24px rgba(0,0,0,0.55)',
-          }}
-        >
-          {t.title}
+        <h1 className="mt-3.5 mb-1.5" aria-label={t.title}>
+          <BrandWordmark variant="hero" />
         </h1>
+
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-3 flex max-w-[240px] items-center justify-center gap-3 opacity-90 sm:max-w-[300px]"
+        >
+          <span
+            className="h-[1px] flex-1"
+            style={{
+              background:
+                'linear-gradient(90deg, transparent, rgba(233, 162, 59, 0.9))',
+            }}
+          />
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            className="shrink-0"
+            style={{ color: 'var(--gold)' }}
+          >
+            <path
+              d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span
+            className="h-[1px] flex-1"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(233, 162, 59, 0.9), transparent)',
+            }}
+          />
+        </div>
 
         <p
           className="font-display mb-2 italic text-[#e4efd8] sm:mb-2.5"
@@ -88,30 +125,47 @@ export function HomePage({ t, lang, onNavigate }: HomePageProps) {
       </div>
 
       {/* What awaits you - 4 signature cards */}
-      <section className="mx-auto max-w-[1100px] px-4 py-10 sm:px-5 sm:py-16">
+      <section className="mx-auto max-w-[1100px] px-4 py-10 sm:px-5 sm:py-14">
         <h2 className="section-title">{t.h1}</h2>
         <div className="grid grid-cols-1 gap-3.5 min-[380px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {features.map((item) => (
-            <article key={item.title} className="card-surface p-4 text-center sm:px-5 sm:py-7">
-              <div className="icon-badge mx-auto mb-2.5 h-14 w-14 text-2xl leading-none sm:mb-3.5 sm:h-[76px] sm:w-[76px] sm:text-[40px]">
-                <span aria-hidden="true">{item.icon}</span>
-              </div>
-              <h3
-                className="font-display mb-1 text-[21px] font-bold sm:mb-1.5 sm:text-[26px]"
-                style={{ color: 'var(--head)' }}
+            <article
+              key={item.title}
+              className="group card-surface flex flex-col overflow-hidden p-0 text-center"
+            >
+              <div
+                className="aspect-[4/3] w-full overflow-hidden"
+                style={{ backgroundColor: 'var(--tint)' }}
               >
-                {item.title}
-              </h3>
-              <p className="text-[13px] leading-snug sm:text-[15px] sm:leading-normal" style={{ color: 'var(--muted)' }}>
-                {item.desc}
-              </p>
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="block h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
+                <h3
+                  className="font-display mb-1 text-[21px] font-bold sm:mb-1.5 sm:text-[25px]"
+                  style={{ color: 'var(--head)' }}
+                >
+                  {item.title}
+                </h3>
+                <p
+                  className="text-[13px] leading-snug sm:text-[15px] sm:leading-normal"
+                  style={{ color: 'var(--muted)' }}
+                >
+                  {item.desc}
+                </p>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
       {/* Fast Key Facts Strip */}
-      <section className="mx-auto max-w-[1100px] px-4 pb-10 sm:px-5 sm:pb-12">
+      <section className="mx-auto max-w-[1100px] px-4 pb-10 sm:px-5 sm:pb-14">
         <div
           className="rounded-[22px] border px-4 py-5 sm:px-6 sm:py-7"
           style={{
@@ -150,61 +204,6 @@ export function HomePage({ t, lang, onNavigate }: HomePageProps) {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Explore the other dedicated pages */}
-      <section className="mx-auto max-w-[1100px] px-4 pt-2 pb-12 sm:px-5 sm:pt-4 sm:pb-16">
-        <h2 className="section-title">{t.homeExploreTitle}</h2>
-        <p
-          className="mx-auto -mt-3 mb-7 max-w-[660px] text-center text-sm sm:-mt-4 sm:mb-9 sm:text-[15px]"
-          style={{ color: 'var(--muted)' }}
-        >
-          {t.homeExploreSub}
-        </p>
-
-        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3">
-          {t.homeExploreCards.map((card) => (
-            <article
-              key={card.page}
-              className="card-surface flex flex-col justify-between p-5 text-start sm:p-6"
-            >
-              <div>
-                <span
-                  className="inline-block rounded-full px-3.5 py-1 text-xs font-bold"
-                  style={{
-                    backgroundColor: 'var(--tint)',
-                    color: 'var(--head)',
-                  }}
-                >
-                  {card.badge}
-                </span>
-                <h3
-                  className="font-display mt-3 text-2xl font-bold sm:mt-3.5"
-                  style={{ color: 'var(--head)' }}
-                >
-                  {card.title}
-                </h3>
-                <p
-                  className="mt-1.5 text-sm leading-relaxed sm:mt-2 sm:text-[15px]"
-                  style={{ color: 'var(--muted)' }}
-                >
-                  {card.desc}
-                </p>
-              </div>
-
-              <div className="mt-5 pt-1 sm:mt-6 sm:pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate(card.page)}
-                  className="btn-gold min-h-[46px] w-full px-5 py-2.5 text-sm"
-                >
-                  <span>{card.action}</span>
-                  <ArrowIcon className="h-4 w-4" />
-                </button>
-              </div>
-            </article>
-          ))}
         </div>
       </section>
     </div>

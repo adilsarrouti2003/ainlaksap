@@ -177,8 +177,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     code: 'ar',
     nativeLabel: 'العربية',
     shortLabel: 'AR',
-    docTitle: 'عين القصب – Aïn El Kasab',
-    brandName: 'عين القصب',
+    docTitle: 'rihlabymohamed – نزهة طبيعية في عين القصب، نواحي بنسليمان',
+    brandName: 'rihlabymohamed',
     nav: {
       home: 'الرئيسية',
       experience: 'البرنامج والأكل',
@@ -190,8 +190,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     nextPage: 'الصفحة التالية',
     prevPage: 'الصفحة السابقة',
 
-    loc: '📍 بنسليمان، المغرب',
-    title: 'عين القصب',
+    loc: '📍 عين القصب، نواحي بنسليمان، المغرب',
+    title: 'rihlabymohamed',
     tag: 'هروب طبيعي أصيل في قلب الطبيعة',
     desc: 'اهرب من ضوضاء المدينة واستمتع بنهار كامل من الراحة والطبيعة الخلابة والأكل البلدي الأصيل.',
     cta: 'سجّل زيارتك',
@@ -210,7 +210,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     homeFacts: [
       { label: 'نوع الرحلة', value: 'يوم واحد كامل (بدون مبيت)' },
       { label: 'الوجبات المشمولة', value: 'فطور بلدي + غذاء + أتاي' },
-      { label: 'الموقع', value: 'بنسليمان، وسط الغابة والخضرة' },
+      { label: 'الموقع', value: 'منطقة عين القصب، نواحي بنسليمان' },
       { label: 'الثمن الأساسي', value: '150 درهم للكبار · 75 درهم للأطفال' },
     ],
     homeExploreTitle: 'اكتشف صفحات الرحلة',
@@ -242,13 +242,13 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     expPageBadge: 'برنامج يوم واحد في بنسليمان',
     expPageTitle: 'البرنامج اليومي والأكل البلدي',
     expPageSub: 'نهار متكامل من الهدوء والضيافة المغربية الأصيلة بين أحضان الطبيعة.',
-    itineraryTitle: 'مسار يومك في عين القصب',
+    itineraryTitle: 'مسار يومك مع rihlabymohamed',
     itinerarySub: 'استمتع بوتيرة مريحة وهادئة بعيداً عن التوتر والازدحام',
     itinerary: [
       {
         time: 'الصباح · الاستقبال',
         title: 'فطور بلدي على الهواء الطلق',
-        desc: 'بداية نهارك بالمسمن الساخن والبغرير، مرفوقاً بزيت الزيتون الطبيعي، أملو، العسل وكأس أتاي منعنع وسط نسيم بنسليمان.',
+        desc: 'بداية نهارك بالمسمن الساخن والبغرير، مرفوقاً بزيت الزيتون الطبيعي، أملو، العسل وكأس أتاي منعنع وسط نسيم عين القصب بنواحي بنسليمان.',
         highlight: 'فطور متكامل',
       },
       {
@@ -291,7 +291,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       },
       {
         title: 'قريب من الدار البيضاء والرباط',
-        desc: 'يقع في منطقة بنسليمان، مما يجعله وجهة مثالية لقضاء يوم هادئ دون عناء السفر الطويل.',
+        desc: 'تُقام النزهة في منطقة عين القصب بنواحي بنسليمان، مما يجعلها وجهة مثالية لقضاء يوم هادئ دون عناء السفر الطويل.',
       },
       {
         title: 'مناسب للعائلات والأصحاب',
@@ -306,7 +306,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
 
     spacesPageBadge: 'جولة مصورة وتفاصيل الأثمنة',
     spacesPageTitle: 'المكان والأثمنة',
-    spacesPageSub: 'تعرّف على فضاءات عين القصب المختلفة مع لائحة الأثمنة الواضحة للجميع.',
+    spacesPageSub: 'تعرّف على فضاءات منطقة عين القصب المختلفة مع لائحة الأثمنة الواضحة للجميع.',
     h4: 'المكان',
     galleryHint: 'اضغط على أي صورة لتكبيرها',
     closeModal: 'إغلاق',
@@ -430,8 +430,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     directContactDesc: 'هل لديك سؤال خاص بمجموعتك أو بتاريخ معين؟ راسلنا مباشرة على واتساب.',
 
     ask: 'للاستفسار:',
-    foot: '📍 بنسليمان، المغرب | يوم كامل من الطبيعة والأصالة',
-    m_h: 'طلب زيارة – عين القصب',
+    foot: '📍 عين القصب، نواحي بنسليمان، المغرب | يوم كامل من الطبيعة والأصالة',
+    m_h: 'طلب زيارة – rihlabymohamed',
     m_n: 'الاسم',
     m_t: 'الهاتف',
     m_c: 'المدينة',
@@ -451,8 +451,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     code: 'fr',
     nativeLabel: 'Français',
     shortLabel: 'FR',
-    docTitle: 'Aïn El Kasab – Sortie nature d’une journée',
-    brandName: 'Aïn El Kasab',
+    docTitle: 'rihlabymohamed – Sortie nature à Aïn El Kasab, Benslimane',
+    brandName: 'rihlabymohamed',
     nav: {
       home: 'Accueil',
       experience: 'Programme & Cuisine',
@@ -464,8 +464,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     nextPage: 'Page suivante',
     prevPage: 'Page précédente',
 
-    loc: '📍 Benslimane, Maroc',
-    title: 'Aïn El Kasab',
+    loc: '📍 Aïn El Kasab, région de Benslimane, Maroc',
+    title: 'rihlabymohamed',
     tag: 'Une évasion nature authentique, au cœur de la forêt',
     desc: 'Fuyez le bruit de la ville et profitez d’une journée entière de détente, de nature et de cuisine du terroir.',
     cta: 'Réserver ma visite',
@@ -484,7 +484,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     homeFacts: [
       { label: 'Format', value: 'Journée complète uniquement (sans hébergement)' },
       { label: 'Repas inclus', value: 'Petit-déjeuner beldi + Déjeuner + Thé' },
-      { label: 'Destination', value: 'Benslimane, au calme de la forêt' },
+      { label: 'Destination', value: 'Aïn El Kasab, région de Benslimane' },
       { label: 'Tarif d’entrée', value: '150 DH adulte · 75 DH enfant (6–12 ans)' },
     ],
     homeExploreTitle: 'Explorer les pages de la sortie',
@@ -544,7 +544,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
         highlight: 'Ambiance au coucher du soleil',
       },
     ],
-    menuTitle: 'À la table d’Aïn El Kasab',
+    menuTitle: 'À la table de rihlabymohamed',
     menuBreakfastTitle: 'Le petit-déjeuner du terroir',
     menuBreakfastItems: [
       { title: 'Msemen & Baghrir maison', desc: 'Préparés le matin même et servis chauds pour bien démarrer.' },
@@ -565,7 +565,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       },
       {
         title: 'Proche de Casablanca & Rabat',
-        desc: 'Situé à Benslimane, le domaine est facilement accessible pour une parenthèse nature sans long trajet.',
+        desc: 'Situé dans la zone d’Aïn El Kasab (région de Benslimane), le site est facilement accessible pour une parenthèse nature.',
       },
       {
         title: 'Adapté aux familles et groupes',
@@ -704,8 +704,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     directContactDesc: 'Une question sur un groupe ou une date précise ? Écrivez-nous directement sur WhatsApp.',
 
     ask: 'Renseignements :',
-    foot: '📍 Benslimane, Maroc | Une journée entière de nature et d’authenticité',
-    m_h: 'Demande de visite – Aïn El Kasab',
+    foot: '📍 Aïn El Kasab, région de Benslimane, Maroc | Une journée entière de nature et d’authenticité',
+    m_h: 'Demande de visite – rihlabymohamed',
     m_n: 'Nom',
     m_t: 'Téléphone',
     m_c: 'Ville de départ',
@@ -725,8 +725,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     code: 'en',
     nativeLabel: 'English',
     shortLabel: 'EN',
-    docTitle: 'Aïn El Kasab – Full-Day Nature Escape in Benslimane',
-    brandName: 'Aïn El Kasab',
+    docTitle: 'rihlabymohamed – Full-Day Nature Escape in Aïn El Kasab, Benslimane',
+    brandName: 'rihlabymohamed',
     nav: {
       home: 'Home',
       experience: 'Program & Food',
@@ -738,8 +738,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     nextPage: 'Next page',
     prevPage: 'Previous page',
 
-    loc: '📍 Benslimane, Morocco',
-    title: 'Aïn El Kasab',
+    loc: '📍 Aïn El Kasab, Benslimane region, Morocco',
+    title: 'rihlabymohamed',
     tag: 'An authentic nature escape in the heart of the forest',
     desc: 'Leave the city noise behind and enjoy a full day of rest, scenic forest greenery, and authentic Moroccan country cuisine.',
     cta: 'Register your visit',
@@ -758,7 +758,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     homeFacts: [
       { label: 'Format', value: 'Single full-day excursion (No overnight stay)' },
       { label: 'Meals Included', value: 'Beldi Breakfast + Traditional Lunch + Mint Tea' },
-      { label: 'Location', value: 'Benslimane, Morocco' },
+      { label: 'Location', value: 'Aïn El Kasab, Benslimane region' },
       { label: 'Rates', value: '150 DH Adults · 75 DH Kids (6–12 yrs)' },
     ],
     homeExploreTitle: 'Explore Every Detail',
@@ -835,11 +835,11 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     guideItems: [
       {
         title: 'Day Trip Only — No Lodging',
-        desc: 'Aïn El Kasab does not offer rooms, cabins, or overnight rentals. Visits cover one full daytime experience.',
+        desc: 'Our rihlabymohamed excursions in Aïn El Kasab do not offer rooms, cabins, or overnight rentals. Visits cover one full daytime experience.',
       },
       {
         title: 'Easy Access from Casablanca & Rabat',
-        desc: 'Located in Benslimane, making it an effortless countryside escape without a long drive.',
+        desc: 'Hosted in the Aïn El Kasab area near Benslimane, making it an effortless countryside escape without a long drive.',
       },
       {
         title: 'Family, Couple & Group Friendly',
@@ -978,8 +978,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     directContactDesc: 'Planning a larger group or have a specific question? Reach us directly on WhatsApp.',
 
     ask: 'Inquiries:',
-    foot: '📍 Benslimane, Morocco | A full day of nature and authenticity',
-    m_h: 'Visit Request – Aïn El Kasab',
+    foot: '📍 Aïn El Kasab, Benslimane region, Morocco | A full day of nature and authenticity',
+    m_h: 'Visit Request – rihlabymohamed',
     m_n: 'Name',
     m_t: 'Phone',
     m_c: 'Departure City',
@@ -999,8 +999,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     code: 'es',
     nativeLabel: 'Español',
     shortLabel: 'ES',
-    docTitle: 'Aïn El Kasab – Escapada natural de un día en Benslimane',
-    brandName: 'Aïn El Kasab',
+    docTitle: 'rihlabymohamed – Escapada natural de un día en Aïn El Kasab, Benslimane',
+    brandName: 'rihlabymohamed',
     nav: {
       home: 'Inicio',
       experience: 'Programa y Comida',
@@ -1012,8 +1012,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     nextPage: 'Página siguiente',
     prevPage: 'Página anterior',
 
-    loc: '📍 Benslimane, Marruecos',
-    title: 'Aïn El Kasab',
+    loc: '📍 Aïn El Kasab, región de Benslimane, Marruecos',
+    title: 'rihlabymohamed',
     tag: 'Una escapada natural auténtica en el corazón del bosque',
     desc: 'Aléjate del ruido de la ciudad y disfruta de un día completo de descanso, naturaleza y auténtica gastronomía rural marroquí.',
     cta: 'Reserva tu visita',
@@ -1032,7 +1032,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     homeFacts: [
       { label: 'Modalidad', value: 'Excursión de un día completo (sin pernocta)' },
       { label: 'Comidas incluidas', value: 'Desayuno beldi + Almuerzo + Té a la menta' },
-      { label: 'Ubicación', value: 'Benslimane, Marruecos' },
+      { label: 'Ubicación', value: 'Aïn El Kasab, región de Benslimane' },
       { label: 'Tarifas', value: '150 DH adultos · 75 DH niños (6–12 años)' },
     ],
     homeExploreTitle: 'Explora toda la información',
@@ -1113,7 +1113,7 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
       },
       {
         title: 'Cerca de Casablanca y Rabat',
-        desc: 'Ubicado en Benslimane, ideal para una escapada natural cómoda sin largos desplazamientos.',
+        desc: 'Ubicado en la zona de Aïn El Kasab (región de Benslimane), ideal para una escapada natural cómoda sin largos desplazamientos.',
       },
       {
         title: 'Ideal para familias y amigos',
@@ -1252,8 +1252,8 @@ export const TRANSLATIONS: Record<Lang, SiteTranslation> = {
     directContactDesc: '¿Tienes dudas sobre un grupo grande o una fecha concreta? Escríbenos por WhatsApp.',
 
     ask: 'Información:',
-    foot: '📍 Benslimane, Marruecos | Un día entero de naturaleza y autenticidad',
-    m_h: 'Solicitud de visita – Aïn El Kasab',
+    foot: '📍 Aïn El Kasab, región de Benslimane, Marruecos | Un día entero de naturaleza y autenticidad',
+    m_h: 'Solicitud de visita – rihlabymohamed',
     m_n: 'Nombre',
     m_t: 'Teléfono',
     m_c: 'Ciudad de salida',

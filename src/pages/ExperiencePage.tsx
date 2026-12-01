@@ -1,25 +1,17 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, UtensilsCrossed } from 'lucide-react';
-import { PageHeader } from '../components/PageHeader';
+import { CheckCircle2, Clock, UtensilsCrossed } from 'lucide-react';
 import type { SiteTranslation } from '../i18n/translations';
-import type { Lang, PageId } from '../types/site';
 
 interface ExperiencePageProps {
   t: SiteTranslation;
-  lang: Lang;
-  onNavigate: (page: PageId) => void;
 }
 
-export function ExperiencePage({ t, lang, onNavigate }: ExperiencePageProps) {
-  const ArrowIcon = lang === 'ar' ? ArrowLeft : ArrowRight;
-
+export function ExperiencePage({ t }: ExperiencePageProps) {
   return (
-    <div>
-      <PageHeader
-        badge={t.expPageBadge}
-        title={t.expPageTitle}
-        subtitle={t.expPageSub}
-      />
-
+    <div
+      id="experience"
+      className="scroll-mt-16 border-t"
+      style={{ borderColor: 'var(--line)' }}
+    >
       {/* Full-Day Itinerary */}
       <section className="mx-auto max-w-[1100px] px-4 py-10 sm:px-5 sm:py-14">
         <h2 className="section-title">{t.itineraryTitle}</h2>
@@ -90,81 +82,101 @@ export function ExperiencePage({ t, lang, onNavigate }: ExperiencePageProps) {
 
         <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
           {/* Breakfast Card */}
-          <div className="card-surface p-4 sm:p-7">
-            <div className="mb-4 flex items-center gap-3 sm:mb-5">
-              <div className="icon-badge h-12 w-12 shrink-0 text-xl sm:h-14 sm:w-14 sm:text-2xl">
-                <span aria-hidden="true">🫓</span>
-              </div>
+          <div className="card-surface overflow-hidden p-0">
+            <div
+              className="aspect-[16/10] w-full overflow-hidden"
+              style={{ backgroundColor: 'var(--tint)' }}
+            >
+              <img
+                src="/image/breakfast-beldi.png"
+                alt={t.menuBreakfastTitle}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="block h-full w-full object-cover"
+              />
+            </div>
+
+            <div className="p-4 sm:p-7">
               <h3
-                className="font-display text-2xl font-bold sm:text-3xl"
+                className="font-display mb-4 text-2xl font-bold sm:mb-5 sm:text-3xl"
                 style={{ color: 'var(--head)' }}
               >
                 {t.menuBreakfastTitle}
               </h3>
-            </div>
 
-            <div className="space-y-3 sm:space-y-4">
-              {t.menuBreakfastItems.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border p-3.5 sm:p-4"
-                  style={{
-                    backgroundColor: 'var(--bg)',
-                    borderColor: 'var(--line)',
-                  }}
-                >
-                  <div className="flex items-center gap-2 font-bold" style={{ color: 'var(--head)' }}>
-                    <UtensilsCrossed className="h-4 w-4 shrink-0" style={{ color: 'var(--gold-d)' }} />
-                    <span>{item.title}</span>
+              <div className="space-y-3 sm:space-y-4">
+                {t.menuBreakfastItems.map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-2xl border p-3.5 sm:p-4"
+                    style={{
+                      backgroundColor: 'var(--bg)',
+                      borderColor: 'var(--line)',
+                    }}
+                  >
+                    <div className="flex items-center gap-2 font-bold" style={{ color: 'var(--head)' }}>
+                      <UtensilsCrossed className="h-4 w-4 shrink-0" style={{ color: 'var(--gold-d)' }} />
+                      <span>{item.title}</span>
+                    </div>
+                    <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
+                      {item.desc}
+                    </p>
                   </div>
-                  <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 
           {/* Lunch Card */}
-          <div className="card-surface p-4 sm:p-7">
-            <div className="mb-4 flex items-center gap-3 sm:mb-5">
-              <div className="icon-badge h-12 w-12 shrink-0 text-xl sm:h-14 sm:w-14 sm:text-2xl">
-                <span aria-hidden="true">🍲</span>
-              </div>
+          <div className="card-surface overflow-hidden p-0">
+            <div
+              className="aspect-[16/10] w-full overflow-hidden"
+              style={{ backgroundColor: 'var(--tint)' }}
+            >
+              <img
+                src="/image/lunch-tajine.png"
+                alt={t.menuLunchTitle}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="block h-full w-full object-cover"
+              />
+            </div>
+
+            <div className="p-4 sm:p-7">
               <h3
-                className="font-display text-2xl font-bold sm:text-3xl"
+                className="font-display mb-4 text-2xl font-bold sm:mb-5 sm:text-3xl"
                 style={{ color: 'var(--head)' }}
               >
                 {t.menuLunchTitle}
               </h3>
-            </div>
 
-            <div className="space-y-3 sm:space-y-4">
-              {t.menuLunchItems.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border p-3.5 sm:p-4"
-                  style={{
-                    backgroundColor: 'var(--bg)',
-                    borderColor: 'var(--line)',
-                  }}
-                >
-                  <div className="flex items-center gap-2 font-bold" style={{ color: 'var(--head)' }}>
-                    <UtensilsCrossed className="h-4 w-4 shrink-0" style={{ color: 'var(--gold-d)' }} />
-                    <span>{item.title}</span>
+              <div className="space-y-3 sm:space-y-4">
+                {t.menuLunchItems.map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-2xl border p-3.5 sm:p-4"
+                    style={{
+                      backgroundColor: 'var(--bg)',
+                      borderColor: 'var(--line)',
+                    }}
+                  >
+                    <div className="flex items-center gap-2 font-bold" style={{ color: 'var(--head)' }}>
+                      <UtensilsCrossed className="h-4 w-4 shrink-0" style={{ color: 'var(--gold-d)' }} />
+                      <span>{item.title}</span>
+                    </div>
+                    <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
+                      {item.desc}
+                    </p>
                   </div>
-                  <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Practical Visitor Guide */}
-      <section className="mx-auto max-w-[1100px] px-4 pt-2 pb-12 sm:px-5 sm:pb-16">
+      <section className="mx-auto max-w-[1100px] px-4 pt-2 pb-12 sm:px-5 sm:pb-14">
         <h2 className="section-title">{t.guideTitle}</h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
@@ -189,18 +201,6 @@ export function ExperiencePage({ t, lang, onNavigate }: ExperiencePageProps) {
               </div>
             </article>
           ))}
-        </div>
-
-        {/* Next Page Action */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-10">
-          <button
-            type="button"
-            onClick={() => onNavigate('spaces')}
-            className="btn-gold min-h-[46px] px-8 py-3 text-base"
-          >
-            <span>{t.expCta}</span>
-            <ArrowIcon className="h-4 w-4" />
-          </button>
         </div>
       </section>
     </div>

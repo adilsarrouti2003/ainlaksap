@@ -1,15 +1,13 @@
 import type { SiteTranslation } from '../i18n/translations';
-import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER, type PageId } from '../types/site';
+import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../types/site';
+import { BrandWordmark } from './BrandWordmark';
 import { WhatsAppBadge } from './WhatsAppBadge';
 
 interface FooterProps {
   t: SiteTranslation;
-  onNavigate: (page: PageId) => void;
 }
 
-const PAGES: PageId[] = ['home', 'experience', 'spaces', 'reserve'];
-
-export function Footer({ t, onNavigate }: FooterProps) {
+export function Footer({ t }: FooterProps) {
   return (
     <>
       <div
@@ -35,26 +33,10 @@ export function Footer({ t, onNavigate }: FooterProps) {
         style={{ backgroundColor: 'var(--bark)' }}
       >
         <div className="mx-auto max-w-[1100px]">
-          <b className="font-display text-xl" style={{ color: 'var(--gold)' }}>
-            عين القصب – Aïn El Kasab
-          </b>
+          <div className="mb-1">
+            <BrandWordmark variant="footer" />
+          </div>
           <p className="mt-1.5">{t.foot}</p>
-
-          <nav
-            aria-label="Footer navigation"
-            className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm"
-          >
-            {PAGES.map((pid) => (
-              <button
-                key={pid}
-                type="button"
-                onClick={() => onNavigate(pid)}
-                className="cursor-pointer text-[#e8dfd3] underline-offset-4 transition hover:text-[var(--gold)] hover:underline"
-              >
-                {t.nav[pid]}
-              </button>
-            ))}
-          </nav>
 
           <p className="mt-4 text-xs text-[#9e9183]">
             Rihla by Mohamed · Chez Miloud Saadia &amp; Tourisme
