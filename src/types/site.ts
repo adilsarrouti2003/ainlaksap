@@ -37,7 +37,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'g2',
-    src: '/image/WhatsApp Image 2026-11-30 at 16.28.10 (2).jpeg',
+    src: '/image/WhatsApp Image 2026-11-30 at 16.28.12 (2).jpeg',
     layoutClass: 'gal-tall',
   },
   {
