@@ -130,11 +130,18 @@ export function ExperiencePage({ t }: ExperiencePageProps) {
           {/* Lunch Card */}
           <div className="card-surface overflow-hidden p-0">
             <div
-              className="aspect-[16/10] w-full overflow-hidden"
+              className="grid aspect-[16/10] w-full grid-cols-2 gap-0.5 overflow-hidden"
               style={{ backgroundColor: 'var(--tint)' }}
             >
               <img
-                src="/image/lunch-tajine.png"
+                src="/image/lunch-djaj.jpeg"
+                alt={t.menuLunchTitle}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="block h-full w-full object-cover"
+              />
+              <img
+                src="/image/lunch-rfissa.jpeg"
                 alt={t.menuLunchTitle}
                 loading="lazy"
                 referrerPolicy="no-referrer"
