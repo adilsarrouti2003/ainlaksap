@@ -1,0 +1,8 @@
+{
+  "name": "عين القصب – Aïn El Kasab",
+  "description": "نزهة طبيعية ليوم واحد في قلب غابة بنسليمان، المغرب مع فطور وغداء بلدي أصيل – Aïn El Kasab, Benslimane.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

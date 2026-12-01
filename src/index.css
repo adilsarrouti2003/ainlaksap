@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #f3efe6;
+  --card: #fffdf8;
+  --ink: #14263a;
+  --muted: #5d6672;
+  --head: #0f3a5c;
+  --line: #e0d9c8;
+  --gold: #e9a23b;
+  --gold-d: #9a5b0c;
+  --g1: #0c2b46;
+  --g2: #08192b;
+  --bark: #07172a;
+  --bark2: #123a5a;
+  --tint: #e4eff2;
+  --teal: #2a8fa0;
+  --notice-bg: #fdf0c4;
+  --notice-ink: #4a3500;
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0a1726;
+    --card: #10263b;
+    --ink: #eaf0f4;
+    --muted: #9db0bf;
+    --head: #9fd3e0;
+    --line: #1c3a54;
+    --gold-d: #f0b455;
+    --tint: #122f45;
+    --notice-bg: #3a2f0c;
+    --notice-ink: #f6dd8c;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1726;
+  --card: #10263b;
+  --ink: #eaf0f4;
+  --muted: #9db0bf;
+  --head: #9fd3e0;
+  --line: #1c3a54;
+  --gold-d: #f0b455;
+  --tint: #122f45;
+  --notice-bg: #3a2f0c;
+  --notice-ink: #f6dd8c;
+}
+
+html {
+  scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px));
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: 'Amiri', Georgia, serif;
+  line-height: 1.25;
+}
+
+.font-display {
+  font-family: 'Amiri', Georgia, serif;
+}
+
+.stripe {
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #a8222f 0 28px,
+    #e9a23b 28px 36px,
+    #1f6b3a 36px 64px,
+    #e9a23b 64px 72px
+  );
+}
+
+.hero-bg {
+  background:
+    linear-gradient(180deg, #08192bd9 0%, #08192b73 42%, #08192bd9 100%),
+    url('/images/hero-bg.jpg') center 35% / cover no-repeat #08192b;
+}
+
+.subhero-bg {
+  background: linear-gradient(160deg, var(--g1) 0%, var(--g2) 100%);
+}
+
+@layer components {
+  .section-title {
+    text-align: center;
+    color: var(--head);
+    font-family: 'Amiri', Georgia, serif;
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--gold);
+    margin: 10px auto 0;
+  }
+
+  .section-title-light {
+    color: #ffffff;
+  }
+
+  .card-surface {
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+  }
+
+  .icon-badge {
+    width: 76px;
+    height: 76px;
+    border-radius: 9999px;
+    background-color: var(--tint);
+    display: grid;
+    place-items: center;
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--gold);
+    color: #2b1d00;
+    font-family: 'Cairo', system-ui, sans-serif;
+    font-weight: 700;
+    border-radius: 9999px;
+    border: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: filter 150ms ease, transform 150ms ease;
+  }
+
+  .btn-gold:hover {
+    filter: brightness(1.07);
+  }
+
+  .btn-gold:active {
+    transform: scale(0.99);
+  }
+}
+
+.focus-ring:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 230px;
+  gap: 14px;
+}
+
+.gal-grid .gal-wide {
+  grid-column: span 2;
+}
+
+.gal-grid .gal-tall {
+  grid-row: span 2;
+}
+
+@media (max-width: 640px) {
+  .gal-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 190px;
+    gap: 10px;
+  }
+  .gal-grid .gal-tall {
+    grid-row: span 1;
+  }
+  .gal-grid > figure:last-child {
+    grid-column: span 2;
+  }
+}
