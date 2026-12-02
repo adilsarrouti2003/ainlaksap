@@ -12,8 +12,8 @@ interface HomePageProps {
 const FEATURE_IMAGES = [
   '/image/breakfast-beldi.png',
   '/image/lunch-djaj.jpeg',
+  encodeURI('/image/WhatsApp Image 2026-11-30 at 16.28.13 (4).jpeg'),
   encodeURI('/image/WhatsApp Image 2026-11-30 at 16.28.12 (2).jpeg'),
-  encodeURI('/image/WhatsApp Image 2026-11-30 at 16.28.13 (1).jpeg'),
 ] as const;
 
 export function HomePage({ t, lang, onNavigate }: HomePageProps) {
