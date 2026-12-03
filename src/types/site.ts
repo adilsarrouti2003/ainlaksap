@@ -55,12 +55,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 export const EXTRA_GALLERY_ITEMS: ExtraGalleryItem[] = [
   { id: 'e1', src: '/image/WhatsApp Image 2026-11-30 at 16.28.08 (2).jpeg' },
   { id: 'e2', src: '/image/WhatsApp Image 2026-11-30 at 16.28.10 (1).jpeg' },
-  { id: 'e3', src: '/image/WhatsApp Image 2026-11-30 at 16.28.13 (2).jpeg' },
+  { id: 'e3', src: '/image/WhatsApp Image 2026-11-30 at 16.28.09 (2).jpeg' },
   { id: 'e4', src: '/image/WhatsApp Image 2026-11-30 at 16.28.13 (3).jpeg' },
   { id: 'e5', src: '/image/WhatsApp Image 2026-11-30 at 16.28.13 (4).jpeg' },
-  { id: 'e6', src: '/image/WhatsApp Image 2026-11-30 at 16.28.13 (6).jpeg' },
-  { id: 'e7', src: '/image/WhatsApp Image 2026-11-30 at 16.28.10.jpeg' },
-  { id: 'e8', src: '/image/WhatsApp Image 2026-11-30 at 16.28.07.jpeg' },
 ];
 
 export const WHATSAPP_NUMBER = '212774634802';

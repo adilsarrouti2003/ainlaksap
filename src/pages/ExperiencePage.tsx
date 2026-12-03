@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, UtensilsCrossed } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import type { SiteTranslation } from '../i18n/translations';
 
 interface ExperiencePageProps {
@@ -77,12 +77,12 @@ export function ExperiencePage({ t }: ExperiencePageProps) {
       </section>
 
       {/* Beldi Table Breakdown */}
-      <section className="mx-auto max-w-[1100px] px-4 py-4 pb-10 sm:px-5 sm:py-6 sm:pb-14">
+      <section className="mx-auto max-w-[1100px] px-4 py-4 pb-12 sm:px-5 sm:py-6 sm:pb-14">
         <h2 className="section-title">{t.menuTitle}</h2>
 
         <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
           {/* Breakfast Card */}
-          <div className="card-surface overflow-hidden p-0">
+          <div className="card-surface overflow-hidden p-0 text-center">
             <div
               className="aspect-[16/10] w-full overflow-hidden"
               style={{ backgroundColor: 'var(--tint)' }}
@@ -96,41 +96,20 @@ export function ExperiencePage({ t }: ExperiencePageProps) {
               />
             </div>
 
-            <div className="p-4 sm:p-7">
+            <div className="p-4 sm:p-6">
               <h3
-                className="font-display mb-4 text-2xl font-bold sm:mb-5 sm:text-3xl"
+                className="font-display text-2xl font-bold sm:text-3xl"
                 style={{ color: 'var(--head)' }}
               >
                 {t.menuBreakfastTitle}
               </h3>
-
-              <div className="space-y-3 sm:space-y-4">
-                {t.menuBreakfastItems.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-2xl border p-3.5 sm:p-4"
-                    style={{
-                      backgroundColor: 'var(--bg)',
-                      borderColor: 'var(--line)',
-                    }}
-                  >
-                    <div className="flex items-center gap-2 font-bold" style={{ color: 'var(--head)' }}>
-                      <UtensilsCrossed className="h-4 w-4 shrink-0" style={{ color: 'var(--gold-d)' }} />
-                      <span>{item.title}</span>
-                    </div>
-                    <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
 
           {/* Lunch Card */}
-          <div className="card-surface overflow-hidden p-0">
+          <div className="card-surface overflow-hidden p-0 text-center">
             <div
-              className="grid aspect-[16/10] w-full grid-cols-2 gap-0.5 overflow-hidden"
+              className="aspect-[16/10] w-full overflow-hidden"
               style={{ backgroundColor: 'var(--tint)' }}
             >
               <img
@@ -140,74 +119,17 @@ export function ExperiencePage({ t }: ExperiencePageProps) {
                 referrerPolicy="no-referrer"
                 className="block h-full w-full object-cover"
               />
-              <img
-                src="/image/lunch-rfissa.jpeg"
-                alt={t.menuLunchTitle}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="block h-full w-full object-cover"
-              />
             </div>
 
-            <div className="p-4 sm:p-7">
+            <div className="p-4 sm:p-6">
               <h3
-                className="font-display mb-4 text-2xl font-bold sm:mb-5 sm:text-3xl"
+                className="font-display text-2xl font-bold sm:text-3xl"
                 style={{ color: 'var(--head)' }}
               >
                 {t.menuLunchTitle}
               </h3>
-
-              <div className="space-y-3 sm:space-y-4">
-                {t.menuLunchItems.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-2xl border p-3.5 sm:p-4"
-                    style={{
-                      backgroundColor: 'var(--bg)',
-                      borderColor: 'var(--line)',
-                    }}
-                  >
-                    <div className="flex items-center gap-2 font-bold" style={{ color: 'var(--head)' }}>
-                      <UtensilsCrossed className="h-4 w-4 shrink-0" style={{ color: 'var(--gold-d)' }} />
-                      <span>{item.title}</span>
-                    </div>
-                    <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Practical Visitor Guide */}
-      <section className="mx-auto max-w-[1100px] px-4 pt-2 pb-12 sm:px-5 sm:pb-14">
-        <h2 className="section-title">{t.guideTitle}</h2>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-          {t.guideItems.map((item) => (
-            <article key={item.title} className="card-surface p-4 text-start sm:p-6">
-              <div className="flex items-start gap-3">
-                <CheckCircle2
-                  className="mt-1 h-5 w-5 shrink-0"
-                  style={{ color: 'var(--teal)' }}
-                />
-                <div>
-                  <h3
-                    className="font-display text-xl font-bold sm:text-2xl"
-                    style={{ color: 'var(--head)' }}
-                  >
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm sm:mt-1.5 sm:text-[15px]" style={{ color: 'var(--muted)' }}>
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            </article>
-          ))}
         </div>
       </section>
     </div>

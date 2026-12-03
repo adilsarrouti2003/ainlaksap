@@ -2,7 +2,9 @@ import { Check, CheckCircle2, Copy, ExternalLink } from 'lucide-react';
 import { useMemo, useRef, useState, type FormEvent } from 'react';
 import { MOROCCAN_CITIES } from '../../shared/moroccanCities';
 import {
+  ADULT_PRICE_DH,
   getTodayIsoDate,
+  KID_PRICE_DH,
   MAX_NOTE_LENGTH,
   validateReservationPayload,
   type ReservationField,
@@ -156,7 +158,7 @@ export function ReservePage({ t }: ReservePageProps) {
 
   const adultsCount = /^[0-9]+$/.test(adults) ? Number(adults) : 0;
   const kidsCount = /^[0-9]+$/.test(kids) ? Number(kids) : 0;
-  const estimatedTotal = adultsCount * 150 + kidsCount * 75;
+  const estimatedTotal = adultsCount * ADULT_PRICE_DH + kidsCount * KID_PRICE_DH;
 
   const handleSubmit = async (ev: FormEvent<HTMLFormElement>) => {
     ev.preventDefault();

@@ -1,5 +1,6 @@
 import { Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
+import { ADULT_PRICE_DH, KID_PRICE_DH } from '../../shared/reservationValidation';
 import type { SiteTranslation } from '../i18n/translations';
 import {
   EXTRA_GALLERY_ITEMS,
@@ -138,14 +139,14 @@ export function SpacesRatesPage({ t, lang }: SpacesRatesPageProps) {
           >
             {t.morePhotosTitle}
           </h3>
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-5">
             {EXTRA_GALLERY_ITEMS.map((item, idx) => {
               const caption = t.extraGallery[item.id];
               const photoIndex = GALLERY_ITEMS.length + idx;
               return (
                 <figure
                   key={item.id}
-                  className="group relative m-0 aspect-[4/3] overflow-hidden rounded-[12px] border"
+                  className="group relative m-0 aspect-[4/3] overflow-hidden rounded-[12px] border max-sm:last:col-span-2 max-sm:last:aspect-[16/9]"
                   style={{ borderColor: 'var(--line)' }}
                 >
                   <button
@@ -175,32 +176,6 @@ export function SpacesRatesPage({ t, lang }: SpacesRatesPageProps) {
             })}
           </div>
         </div>
-
-        {/* Detailed descriptions of the 4 estate areas */}
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5">
-          {t.spaceDetails.map((space) => (
-            <article key={space.id} className="card-surface p-4 text-start sm:p-6">
-              <span
-                className="inline-block rounded-full px-3 py-0.5 text-xs font-bold"
-                style={{
-                  backgroundColor: 'var(--tint)',
-                  color: 'var(--gold-d)',
-                }}
-              >
-                {space.subtitle}
-              </span>
-              <h3
-                className="font-display mt-2 text-2xl font-bold sm:mt-2.5"
-                style={{ color: 'var(--head)' }}
-              >
-                {space.title}
-              </h3>
-              <p className="mt-1 text-sm sm:mt-1.5 sm:text-[15px]" style={{ color: 'var(--muted)' }}>
-                {space.desc}
-              </p>
-            </article>
-          ))}
-        </div>
       </section>
 
       {/* Transparent Pricing Cards */}
@@ -216,7 +191,7 @@ export function SpacesRatesPage({ t, lang }: SpacesRatesPageProps) {
               className="font-display mt-2 text-[40px] leading-[1.1] font-bold sm:text-[54px]"
               style={{ color: 'var(--head)' }}
             >
-              150{' '}
+              {ADULT_PRICE_DH}{' '}
               <small
                 className="text-sm font-semibold sm:text-lg"
                 style={{ color: 'var(--gold-d)', fontFamily: "'Cairo', sans-serif" }}
@@ -234,7 +209,7 @@ export function SpacesRatesPage({ t, lang }: SpacesRatesPageProps) {
               className="font-display mt-2 text-[40px] leading-[1.1] font-bold sm:text-[54px]"
               style={{ color: 'var(--head)' }}
             >
-              75{' '}
+              {KID_PRICE_DH}{' '}
               <small
                 className="text-sm font-semibold sm:text-lg"
                 style={{ color: 'var(--gold-d)', fontFamily: "'Cairo', sans-serif" }}

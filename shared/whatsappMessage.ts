@@ -1,5 +1,10 @@
 import { getMoroccanCityLabel } from './moroccanCities.ts';
-import type { SanitizedReservation, ValidationLang } from './reservationValidation.ts';
+import {
+  ADULT_PRICE_DH,
+  KID_PRICE_DH,
+  type SanitizedReservation,
+  type ValidationLang,
+} from './reservationValidation.ts';
 
 export const WHATSAPP_NUMBER = '212774634802';
 
@@ -139,12 +144,12 @@ export function formatWhatsAppMessage(
   const guestLines: string[] = [];
   if (data.adults > 0) {
     guestLines.push(
-      `• ${c.adults}: ${data.adults} × 150 ${c.dh} = ${data.adults * 150} ${c.dh}`
+      `• ${c.adults}: ${data.adults} × ${ADULT_PRICE_DH} ${c.dh} = ${data.adults * ADULT_PRICE_DH} ${c.dh}`
     );
   }
   if (data.kids > 0) {
     guestLines.push(
-      `• ${c.kids}: ${data.kids} × 75 ${c.dh} = ${data.kids * 75} ${c.dh}`
+      `• ${c.kids}: ${data.kids} × ${KID_PRICE_DH} ${c.dh} = ${data.kids * KID_PRICE_DH} ${c.dh}`
     );
   }
   if (data.babies > 0) {

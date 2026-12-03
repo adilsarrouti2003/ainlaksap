@@ -293,6 +293,8 @@ export const MAX_KIDS = 200;
 export const MAX_BABIES = 30;
 export const MAX_SPECIAL = 50;
 export const MAX_NOTE_LENGTH = 500;
+export const ADULT_PRICE_DH = 220;
+export const KID_PRICE_DH = 100;
 
 export function getTodayIsoDate(): string {
   const now = new Date();
@@ -595,7 +597,7 @@ export function validateReservationPayload(
       babies,
       special,
       note: String(input.note ?? '').trim(),
-      estimatedTotal: adults * 150 + kids * 75,
+      estimatedTotal: adults * ADULT_PRICE_DH + kids * KID_PRICE_DH,
     },
   };
 }
